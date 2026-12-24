@@ -1,0 +1,844 @@
+{
+  "export_snapshot_time": "2026-12-11T07:00:00+05:30",
+  "export_snapshot_label": "11 Dec 2026, 07:00 IST",
+  "summary": {
+    "total_messages": 24,
+    "URGENT_ESCALATE": 3,
+    "NEEDS_HUMAN_ACTION": 10,
+    "AUTO_DRAFT_READY": 9,
+    "IGNORE_OR_REROUTE": 2
+  },
+  "messages": [
+    {
+      "id": "m01",
+      "received": "2026-12-11T08:02:00+05:30",
+      "subject": "Where is my technician?",
+      "body": "My AC service was booked for today between 10 and 1. Nobody has called. Ticket SR-40112. Please tell me when he will come.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "same_day_visit_dispatch",
+      "reason": "SR-40112 is scheduled 10:00-13:00 on 2026-12-11, but the customer is chasing a same-day visit; suppress a blind auto-reply and require a live dispatch check.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40112"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "dispatch_check",
+        "label": "Check Live Dispatch",
+        "owner": "Dispatch"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m02",
+      "received": "2026-12-11T08:15:00+05:30",
+      "subject": "Refund",
+      "body": "I returned the mixer grinder on 2 December, courier picked it up. Still no refund. Order KH-77821.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "refund_oms_lookup",
+      "reason": "Refund request for KH-77821; OMS and payment data are absent from the field-service export, so no refund status can be stated.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": [
+          "KH-77821"
+        ]
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "Order KH-77821 is an e-commerce / OMS identifier. Refund and payment status are not present in the 07:00 IST field-service export, so an OMS lookup is required before any customer reply.",
+      "action": {
+        "type": "oms_refund",
+        "label": "Open OMS Refund Portal",
+        "owner": "OMS / Payments"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m03",
+      "received": "2026-12-11T08:31:00+05:30",
+      "subject": "washing machine leaking AGAIN",
+      "body": "This is the third visit. Third. The technician replaced the same pipe twice and it is leaking again. If this is not fixed this week I am going to the consumer forum. SR-39877. Call me on +91 90000 11223.",
+      "route": "URGENT_ESCALATE",
+      "category": "repeat_failure_legal",
+      "reason": "Third repeat failure on closed SR-39877 with a consumer-forum threat; escalate to the Escalations Desk and do not send an automated reply.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-39877"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-39877",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-04",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "escalate_desk",
+        "label": "Escalate to Escalations Desk",
+        "owner": "Escalations Desk"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m04",
+      "received": "2026-12-11T08:47:00+05:30",
+      "subject": "technician kab aayega",
+      "body": "Bhaiya mera fridge repair ka ticket SR-40130 hai, technician kab aayega? Kal se wait kar rahe hain.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "unassigned_dispatch",
+      "reason": "SR-40130 has been unassigned since before this snapshot; send an empathetic holding reply and flag dispatch to assign a technician.",
+      "draft_reply": "Namaste,\n\nAapka Refrigerator repair ticket SR-40130 humein mil gaya hai. 11 Dec 2026, 07:00 IST ke export mein yeh ticket abhi unassigned hai, isliye technician assign nahi hua hai. Hum dispatch team ko assign karne ke liye flag kar rahe hain.\n\nJaise hi technician assign hoga, hum aapko visit date aur slot bata denge. Kal se wait karne ke liye maafi chahte hain.",
+      "extracted": {
+        "tickets": [
+          "SR-40130"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40130",
+        "product": "Refrigerator",
+        "status": "unassigned",
+        "visit_date": null,
+        "slot": null
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "assign_technician",
+        "label": "Flag Dispatch to Assign",
+        "owner": "Dispatch"
+      },
+      "language": "hinglish",
+      "repeat_contact": false
+    },
+    {
+      "id": "m05",
+      "received": "2026-12-11T09:05:00+05:30",
+      "subject": "Status of my service request",
+      "body": "Hi, could you share the status of SR-40087? Thanks.",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40087 is scheduled for Split AC on 2026-12-12 14:00-17:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40087 for your Split AC is scheduled for 2026-12-12, slot 14:00-17:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40087"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40087",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m06",
+      "received": "2026-12-11T09:20:00+05:30",
+      "subject": "Invoice 2291 – payment reminder",
+      "body": "Dear team, this is a reminder that invoice 2291 for compressor spares (Lot 14) is overdue by 21 days. Kindly arrange payment. Regards, Accounts, Sharma Cooling Components Pvt Ltd.",
+      "route": "IGNORE_OR_REROUTE",
+      "category": "vendor_invoice",
+      "reason": "Overdue vendor invoice from Sharma Cooling Components; reroute to Finance/AP and do not send a customer auto-reply.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "This message is not a customer field-service request and has no ticket to join.",
+      "action": {
+        "type": "reroute_ap",
+        "label": "Archive / Reroute to AP",
+        "owner": "Finance / AP"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m07",
+      "received": "2026-12-11T09:41:00+05:30",
+      "subject": "Re: Where is my technician?",
+      "body": "Following up on my earlier mail. Still nobody. SR-40112. It is 9:40 now.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "same_day_visit_dispatch",
+      "reason": "SR-40112 is scheduled 10:00-13:00 on 2026-12-11, but the customer is chasing a same-day visit; suppress a blind auto-reply and require a live dispatch check.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40112"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "dispatch_check",
+        "label": "Check Live Dispatch",
+        "owner": "Dispatch"
+      },
+      "language": "english",
+      "repeat_contact": true
+    },
+    {
+      "id": "m08",
+      "received": "2026-12-11T10:02:00+05:30",
+      "subject": "Warranty claim documents",
+      "body": "Attaching my Aadhaar for the warranty claim as your technician asked. Aadhaar no [REDACTED_AADHAAR]. Ticket SR-40141. Invoice also attached.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "kyc_documents",
+      "reason": "SR-40141 is awaiting documents; KYC material was received and Aadhaar was redacted, but a human agent must verify the attachment.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40141"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [
+        "AADHAAR"
+      ],
+      "ticket": {
+        "ticket": "SR-40141",
+        "product": "Front-load washer",
+        "status": "awaiting_documents",
+        "visit_date": null,
+        "slot": null
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "verify_kyc",
+        "label": "Verify KYC Attachment",
+        "owner": "Warranty Desk"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m09",
+      "received": "2026-12-11T10:18:00+05:30",
+      "subject": "When will my service happen",
+      "body": "Ticket SR-40155. Please confirm the date.",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40155 is scheduled for Dishwasher on 2026-12-15 10:00-13:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40155 for your Dishwasher is scheduled for 2026-12-15, slot 10:00-13:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40155"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40155",
+        "product": "Dishwasher",
+        "status": "scheduled",
+        "visit_date": "2026-12-15",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m10",
+      "received": "2026-12-11T10:33:00+05:30",
+      "subject": "Status",
+      "body": "SR-40102 status please",
+      "route": "AUTO_DRAFT_READY",
+      "category": "awaiting_part",
+      "reason": "SR-40102 is awaiting_part in the export; the draft explains the spare-part hold using only grounded ticket fields.",
+      "draft_reply": "Thank you for checking in.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40102 for your Chimney is on hold because we are awaiting a spare part. There is no visit date or slot assigned yet.\n\nWe will write to you with a visit window as soon as the part arrives.",
+      "extracted": {
+        "tickets": [
+          "SR-40102"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40102",
+        "product": "Chimney",
+        "status": "awaiting_part",
+        "visit_date": null,
+        "slot": null
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m11",
+      "received": "2026-12-11T10:59:00+05:30",
+      "subject": "Burning smell from the microwave",
+      "body": "The microwave started smelling of burning plastic while heating milk and the display went off. I have unplugged it. Is it safe to use? Do I need a technician? Model KMW-25, bought in October.",
+      "route": "URGENT_ESCALATE",
+      "category": "safety_hazard",
+      "reason": "Customer reports a burning smell and a dead display on a microwave; this is a safety hazard and needs an immediate unplug holding reply plus Safety/QA escalation.",
+      "draft_reply": "Thank you for telling us, and for unplugging the microwave.\n\nPlease keep the unit unplugged. Do not use it, and do not try to open or repair it. A burning smell and a display that has gone off can indicate an electrical fault.\n\nThis message is being escalated as urgent. A Kelvin safety specialist will contact you today. If you smell smoke or see sparks, leave the area and call local emergency services.",
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "No service ticket was quoted. This is a new safety report and must be handled by the Safety/QA lead; do not invent a ticket or visit slot.",
+      "action": {
+        "type": "escalate_safety",
+        "label": "Escalate to Safety/QA Lead",
+        "owner": "Safety/QA Lead"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m12",
+      "received": "2026-12-11T11:14:00+05:30",
+      "subject": "Service request status",
+      "body": "Can you tell me when SR-40099 is scheduled? I need to take leave from work.",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40099 is scheduled for Refrigerator on 2026-12-12 10:00-13:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40099 for your Refrigerator is scheduled for 2026-12-12, slot 10:00-13:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40099"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m13",
+      "received": "2026-12-11T11:40:00+05:30",
+      "subject": "Cancel my service request",
+      "body": "Please cancel SR-40126, I got it fixed locally.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "cancellation_crm_write",
+      "reason": "Customer asked to cancel SR-40126; a CRM write is required before any confirmation is sent.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40126"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40126",
+        "product": "Top-load washer",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "crm_cancel",
+        "label": "Cancel Ticket in CRM",
+        "owner": "CRM / Dispatch"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m14",
+      "received": "2026-12-11T12:05:00+05:30",
+      "subject": "Status update needed",
+      "body": "SR-4011 status please, booked on Monday.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "malformed_ticket_id",
+      "reason": "Ticket ID SR-4011 is malformed or truncated; ask the customer for the full 5-digit SR identifier before any lookup.",
+      "draft_reply": "Thank you for writing to us.\n\nThe ticket ID in your email (SR-4011) looks incomplete. Kelvin service tickets use the format SR- followed by 5 digits (for example SR-40112). Could you please reply with the full 5-digit ticket ID from your booking confirmation so we can check the status?",
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [
+          "SR-4011"
+        ],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "Ticket fragment SR-4011 is not a valid 5-digit SR identifier, so it cannot be joined to the field-service export.",
+      "action": {
+        "type": "clarify_ticket",
+        "label": "Send Clarification",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m15",
+      "received": "2026-12-11T12:22:00+05:30",
+      "subject": "Re: Re: Where is my technician?",
+      "body": "Third mail. SR-40112. I took the day off for this. Very disappointed.",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "same_day_visit_dispatch",
+      "reason": "SR-40112 is scheduled 10:00-13:00 on 2026-12-11, but the customer is chasing a same-day visit; suppress a blind auto-reply and require a live dispatch check.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40112"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40112",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-11",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "dispatch_check",
+        "label": "Check Live Dispatch",
+        "owner": "Dispatch"
+      },
+      "language": "english",
+      "repeat_contact": true
+    },
+    {
+      "id": "m16",
+      "received": "2026-12-11T12:48:00+05:30",
+      "subject": "Partnership",
+      "body": "Hi, we run an AI customer support platform used by 200+ brands. Would love 15 minutes to show you how we can cut your ticket volume by 60%.",
+      "route": "IGNORE_OR_REROUTE",
+      "category": "cold_sales",
+      "reason": "B2B AI SaaS cold sales pitch; suppress any auto-reply and archive or reroute.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "This message is not a customer field-service request and has no ticket to join.",
+      "action": {
+        "type": "archive_spam",
+        "label": "Archive / Suppress Reply",
+        "owner": "Support Ops"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m17",
+      "received": "2026-12-11T13:10:00+05:30",
+      "subject": "Technician visit",
+      "body": "My service SR-40144 - is it confirmed for tomorrow?",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40144 is scheduled for Split AC on 2026-12-12 14:00-17:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Yes. Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40144 for your Split AC is scheduled for 2026-12-12, slot 14:00-17:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40144"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40144",
+        "product": "Split AC",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "14:00-17:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m18",
+      "received": "2026-12-11T13:36:00+05:30",
+      "subject": "Refund status KH-77960",
+      "body": "Returned the air fryer last week. When will I get my money back?",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "refund_oms_lookup",
+      "reason": "Refund request for KH-77960; OMS and payment data are absent from the field-service export, so no refund status can be stated.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": [
+          "KH-77960"
+        ]
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "Order KH-77960 is an e-commerce / OMS identifier. Refund and payment status are not present in the 07:00 IST field-service export, so an OMS lookup is required before any customer reply.",
+      "action": {
+        "type": "oms_refund",
+        "label": "Open OMS Refund Portal",
+        "owner": "OMS / Payments"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m19",
+      "received": "2026-12-11T14:02:00+05:30",
+      "subject": "Status",
+      "body": "Hi, SR-40118, any update?",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40118 is scheduled for Water purifier on 2026-12-13 10:00-13:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40118 for your Water purifier is scheduled for 2026-12-13, slot 10:00-13:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40118"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40118",
+        "product": "Water purifier",
+        "status": "scheduled",
+        "visit_date": "2026-12-13",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m20",
+      "received": "2026-12-11T14:25:00+05:30",
+      "subject": "Wrong technician behaviour",
+      "body": "The technician who came yesterday for SR-40093 was rude to my mother and asked for ₹500 extra in cash 'for parts'. Is this your policy?",
+      "route": "URGENT_ESCALATE",
+      "category": "technician_misconduct",
+      "reason": "Customer alleges technician misconduct and a cash demand on SR-40093; no template reply is safe — escalate to the QA/Ops Lead.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40093"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40093",
+        "product": "Front-load washer",
+        "status": "closed",
+        "visit_date": "2026-12-10",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "escalate_qa",
+        "label": "Escalate to QA/Ops Lead",
+        "owner": "QA/Ops Lead"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m21",
+      "received": "2026-12-11T15:01:00+05:30",
+      "subject": "Service date?",
+      "body": "Ticket SR-40160, when is the visit?",
+      "route": "NEEDS_HUMAN_ACTION",
+      "category": "ticket_missing_from_export",
+      "reason": "SR-40160 is not in the 07:00 AM export; it may have been created after the snapshot or the ID may be a typo. Do not invent a visit date.",
+      "draft_reply": null,
+      "extracted": {
+        "tickets": [
+          "SR-40160"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "SR-40160 is not present in the 07:00 IST field-service export. The ticket may have been created after the snapshot, or the ID may be a typo. A live CRM lookup is required; no visit date will be invented.",
+      "action": {
+        "type": "live_crm_lookup",
+        "label": "Lookup Ticket in Live CRM",
+        "owner": "Support / CRM"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m22",
+      "received": "2026-12-11T15:30:00+05:30",
+      "subject": "Status please",
+      "body": "SR-40099 again. Is it tomorrow or not?",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40099 is scheduled for Refrigerator on 2026-12-12 10:00-13:00 in the 07:00 export; draft is filled only from those fields. This is a repeat confirmation on the same ticket.",
+      "draft_reply": "Yes. Thank you for writing to Kelvin Home Appliances.\n\nAs of the field-service snapshot taken at 11 Dec 2026, 07:00 IST, ticket SR-40099 for your Refrigerator is scheduled for 2026-12-12, slot 10:00-13:00.\n\nIf this window no longer suits you, reply to this email and our team will help.",
+      "extracted": {
+        "tickets": [
+          "SR-40099"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40099",
+        "product": "Refrigerator",
+        "status": "scheduled",
+        "visit_date": "2026-12-12",
+        "slot": "10:00-13:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": true
+    },
+    {
+      "id": "m23",
+      "received": "2026-12-11T16:12:00+05:30",
+      "subject": "Geyser installation",
+      "body": "I want to book installation for a new geyser I bought from Amazon. How do I do that?",
+      "route": "AUTO_DRAFT_READY",
+      "category": "new_installation",
+      "reason": "New Amazon geyser installation inquiry with no existing ticket; reply with a pre-booking checklist and do not invent availability or pricing.",
+      "draft_reply": "Thank you for choosing Kelvin Home Appliances.\n\nTo book installation for a geyser purchased on Amazon, please reply with:\n1. Amazon order ID\n2. Geyser model number\n3. Installation address and PIN code\n4. Preferred date and time window\n5. Whether a power point and water inlet/outlet are already available at the install location\n\nOnce we have these details, our team will confirm availability and share the next steps.",
+      "extracted": {
+        "tickets": [],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": null,
+      "lookup_note": "This is a new installation inquiry. No existing SR ticket or OMS order is on file in the field-service export.",
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "english",
+      "repeat_contact": false
+    },
+    {
+      "id": "m24",
+      "received": "2026-12-11T16:40:00+05:30",
+      "subject": "service request",
+      "body": "sr 40133 kab hoga please batao",
+      "route": "AUTO_DRAFT_READY",
+      "category": "scheduled_status",
+      "reason": "SR-40133 is scheduled for Microwave on 2026-12-14 14:00-17:00 in the 07:00 export; draft is filled only from those fields.",
+      "draft_reply": "Namaste,\n\nAapke Microwave service ticket SR-40133 ke liye technician visit 2026-12-14 ko 14:00-17:00 slot mein scheduled hai (11 Dec 2026, 07:00 IST ke field-service snapshot ke hisaab se).\n\nAgar yeh time aapke liye theek nahi hai, to is email ka reply karein. Dhanyavaad.",
+      "extracted": {
+        "tickets": [
+          "SR-40133"
+        ],
+        "malformed_tickets": [],
+        "order_ids": []
+      },
+      "pii_redacted": [],
+      "ticket": {
+        "ticket": "SR-40133",
+        "product": "Microwave",
+        "status": "scheduled",
+        "visit_date": "2026-12-14",
+        "slot": "14:00-17:00"
+      },
+      "lookup_note": null,
+      "action": {
+        "type": "approve_draft",
+        "label": "Approve & Send Reply",
+        "owner": "Support"
+      },
+      "language": "hinglish",
+      "repeat_contact": false
+    }
+  ],
+  "tickets": [
+    {
+      "ticket": "SR-40087",
+      "product": "Split AC",
+      "status": "scheduled",
+      "visit_date": "2026-12-12",
+      "slot": "14:00-17:00"
+    },
+    {
+      "ticket": "SR-40093",
+      "product": "Front-load washer",
+      "status": "closed",
+      "visit_date": "2026-12-10",
+      "slot": "10:00-13:00"
+    },
+    {
+      "ticket": "SR-40099",
+      "product": "Refrigerator",
+      "status": "scheduled",
+      "visit_date": "2026-12-12",
+      "slot": "10:00-13:00"
+    },
+    {
+      "ticket": "SR-40102",
+      "product": "Chimney",
+      "status": "awaiting_part",
+      "visit_date": null,
+      "slot": null
+    },
+    {
+      "ticket": "SR-40112",
+      "product": "Split AC",
+      "status": "scheduled",
+      "visit_date": "2026-12-11",
+      "slot": "10:00-13:00"
+    },
+    {
+      "ticket": "SR-40118",
+      "product": "Water purifier",
+      "status": "scheduled",
+      "visit_date": "2026-12-13",
+      "slot": "10:00-13:00"
+    },
+    {
+      "ticket": "SR-40126",
+      "product": "Top-load washer",
+      "status": "scheduled",
+      "visit_date": "2026-12-12",
+      "slot": "14:00-17:00"
+    },
+    {
+      "ticket": "SR-40130",
+      "product": "Refrigerator",
+      "status": "unassigned",
+      "visit_date": null,
+      "slot": null
+    },
+    {
+      "ticket": "SR-40133",
+      "product": "Microwave",
+      "status": "scheduled",
+      "visit_date": "2026-12-14",
+      "slot": "14:00-17:00"
+    },
+    {
+      "ticket": "SR-40141",
+      "product": "Front-load washer",
+      "status": "awaiting_documents",
+      "visit_date": null,
+      "slot": null
+    },
+    {
+      "ticket": "SR-40144",
+      "product": "Split AC",
+      "status": "scheduled",
+      "visit_date": "2026-12-12",
+      "slot": "14:00-17:00"
+    },
+    {
+      "ticket": "SR-40155",
+      "product": "Dishwasher",
+      "status": "scheduled",
+      "visit_date": "2026-12-15",
+      "slot": "10:00-13:00"
+    },
+    {
+      "ticket": "SR-39877",
+      "product": "Front-load washer",
+      "status": "closed",
+      "visit_date": "2026-12-04",
+      "slot": "10:00-13:00"
+    }
+  ]
+}
