@@ -5,6 +5,9 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
+from fastapi.testclient import TestClient
+
+from src.api import app
 from src.engine import process_inbox
 from src.run import run
 from src.scrubber import AADHAAR_PATTERN, extract_malformed_tickets, extract_tickets, redact_pii
@@ -95,3 +98,15 @@ def test_summary_counts_match_the_twenty_four_message_inbox() -> None:
     assert report["summary"]["AUTO_DRAFT_READY"] == 9
     assert report["summary"]["IGNORE_OR_REROUTE"] == 2
     assert report["export_snapshot_time"] == "2026-12-11T07:00:00+05:30"
+
+
+def test_health_api_returns_ok_without_raw_aadhaar() -> None:
+    client = TestClient(app)
+    response = client.get("/health")
+    assert response.status_code == 200
+    payload = response.json()
+    assert payload["status"] == "ok"
+    assert payload["service"] == "kelvin-ops-triage"
+    assert payload["message_count"] == 24
+    blob = json.dumps(payload)
+    assert "452188901234" not in blob.replace(" ", "").replace("-", "")

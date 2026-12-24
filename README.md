@@ -34,6 +34,18 @@ npm run dev
 
 `python -m src.run` writes `output/triage_report.json` and copies the report plus a **redacted** inbox into `dashboard/public/` so the UI never loads the raw Aadhaar in `m08`.
 
+Health and data API:
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.run
+uvicorn src.api:app --reload --port 8000
+```
+
+- `GET /health` — service status, snapshot time, message count
+- `GET /api/triage` — grounded triage report
+- `GET /api/inbox` — redacted inbox + ticket export
+
 Open the Vite URL (usually `http://localhost:5173`). Use the header filters or Up/Down to walk the 24-message queue.
 
 ## Architecture

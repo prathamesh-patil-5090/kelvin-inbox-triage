@@ -20,6 +20,7 @@ import type {
 
 const SIDEBAR_STORAGE_KEY = 'kelvin.ops.sidebarCollapsed'
 const MOBILE_QUERY = '(max-width: 767px)'
+const API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.replace(/\/$/, '') ?? ''
 
 const ROUTE_STYLES: Record<
   Route,
@@ -156,13 +157,15 @@ export default function App() {
 
   useEffect(() => {
     let cancelled = false
+    const reportUrl = API_BASE ? `${API_BASE}/api/triage` : '/triage_report.json'
+    const inboxUrl = API_BASE ? `${API_BASE}/api/inbox` : '/client-inbox.json'
     Promise.all([
-      fetch('/triage_report.json').then((response) => {
-        if (!response.ok) throw new Error('Could not load triage_report.json')
+      fetch(reportUrl).then((response) => {
+        if (!response.ok) throw new Error('Could not load triage report')
         return response.json() as Promise<TriageReport>
       }),
-      fetch('/client-inbox.json').then((response) => {
-        if (!response.ok) throw new Error('Could not load client-inbox.json')
+      fetch(inboxUrl).then((response) => {
+        if (!response.ok) throw new Error('Could not load client inbox')
         return response.json() as Promise<ClientInbox>
       }),
     ])
